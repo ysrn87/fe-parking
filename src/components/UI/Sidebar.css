@@ -1,0 +1,145 @@
+.sidebar {
+  display: flex; flex-direction: column;
+  height: 100%; overflow-y: auto;
+  padding: 14px; gap: 10px;
+}
+
+/* ── Section card ── */
+.sb-section {
+  background: var(--surf-2);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px;
+  flex-shrink: 0;
+}
+
+.sb-section-title {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase; color: var(--text-3);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 7px;
+}
+.sb-section-title svg { color: var(--text-3); flex-shrink: 0; }
+
+.count-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px;
+  margin-left: auto;
+}
+.count-badge.green { background: var(--green-dim); color: var(--green); }
+.count-badge.muted { background: var(--border); color: var(--text-3); }
+
+/* ── Row Overview ── */
+.row-overview { display: flex; flex-direction: column; gap: 9px; }
+
+.row-ov-item { display: flex; flex-direction: column; gap: 5px; }
+
+.row-ov-label {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px;
+}
+.row-ov-tag {
+  font-family: var(--font-mono);
+  font-weight: 700; font-size: 10px;
+  color: var(--text-2);
+  letter-spacing: 0.5px;
+}
+.row-ov-count {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--text-3);
+}
+.avail-num { color: var(--green); font-weight: 700; }
+.full-num  { color: var(--red); font-weight: 700; }
+.row-ov-sep { margin: 0 2px; color: var(--text-3); }
+
+.row-ov-bar {
+  height: 5px; background: var(--surf-3); border-radius: 3px; overflow: hidden;
+}
+.row-ov-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--amber) 70%);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* ── Booking list ── */
+.booking-list { display: flex; flex-direction: column; gap: 6px; }
+
+.bitem {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surf-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.bitem:hover {
+  border-color: var(--border-md);
+  background: var(--surf-2);
+  transform: translateX(2px);
+}
+.bitem.ended { cursor: default; opacity: 0.45; }
+.bitem.ended:hover { border-color: var(--border); background: var(--surf-1); transform: none; }
+
+.bitem-slot {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: var(--amber); min-width: 28px; flex-shrink: 0;
+}
+.bitem-slot.muted { color: var(--text-3); }
+
+.bitem-body { flex: 1; min-width: 0; }
+.bitem-name {
+  font-size: 13px; font-weight: 600; color: var(--text-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bitem-name.muted { color: var(--text-3); }
+.bitem-meta {
+  font-size: 11px; color: var(--text-3);
+  display: flex; align-items: center; gap: 4px; margin-top: 2px;
+}
+.bitem-meta .mono { font-family: var(--font-mono); font-size: 10px; }
+.dot-sep::before { content: '·'; margin: 0 2px; }
+
+.bitem-chevron { color: var(--text-3); flex-shrink: 0; transition: color 0.15s; }
+.bitem:hover .bitem-chevron { color: var(--text-2); }
+
+.bitem-check-icon { color: var(--surf-3); flex-shrink: 0; }
+
+/* ── Countdown chip ── */
+.bitem-countdown {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  padding: 3px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.bitem-countdown.normal  { background: var(--green-dim); color: var(--green); }
+.bitem-countdown.warning { background: var(--amber-dim); color: var(--amber); }
+.bitem-countdown.overtime {
+  background: var(--red-dim); color: var(--red);
+  animation: countdownPulse 1.5s ease-in-out infinite;
+}
+@keyframes countdownPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ── Empty state ── */
+.empty-hint { text-align: center; padding: 32px 16px 20px; }
+.empty-icon {
+  width: 56px; height: 56px;
+  background: var(--surf-2); border: 1px solid var(--border-md);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--text-3);
+}
+.empty-title { font-size: 14px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.empty-hint p { font-size: 12px; color: var(--text-3); margin: 3px 0; line-height: 1.6; }
+.empty-hint strong { color: var(--green); }
+
+@media (max-width: 680px) {
+  .sidebar { height: auto; overflow: visible; padding: 12px 14px; }
+  .sb-section-title { margin-bottom: 10px; }
+}

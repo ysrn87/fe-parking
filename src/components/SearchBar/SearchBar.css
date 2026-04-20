@@ -1,0 +1,60 @@
+.searchbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ── Search input row ── */
+.sb-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sb-icon {
+  position: absolute; left: 11px;
+  color: var(--text-3); pointer-events: none; flex-shrink: 0;
+}
+.sb-input {
+  width: 100%;
+  background: var(--surf-2); border: 1px solid var(--border);
+  border-radius: 9px; padding: 8px 32px;
+  color: var(--text-1); font-size: 13px; font-family: var(--font-body);
+  outline: none; transition: border-color 0.15s;
+}
+.sb-input::placeholder { color: var(--text-3); }
+.sb-input:focus { border-color: var(--amber); }
+
+.sb-clear {
+  position: absolute; right: 9px;
+  background: var(--surf-3); border: none; color: var(--text-2);
+  width: 18px; height: 18px; border-radius: 50%; cursor: pointer;
+  font-size: 9px; display: flex; align-items: center; justify-content: center;
+}
+.sb-clear:hover { background: var(--border-md); color: var(--text-1); }
+
+/* ── Filter row (below search) ── */
+.sb-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-grp {
+  display: flex; align-items: center; gap: 2px;
+  background: var(--surf-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 3px;
+  flex: 1;
+}
+
+.fpill {
+  background: transparent; border: none; border-radius: 6px;
+  padding: 4px 0; font-size: 11px; font-weight: 600;
+  color: var(--text-3); cursor: pointer; flex: 1;
+  font-family: var(--font-body); transition: all 0.12s; white-space: nowrap;
+  text-align: center;
+}
+.fpill:hover { color: var(--text-2); background: var(--border); }
+.fpill.act                  { background: var(--amber-dim); color: var(--amber); }
+.fpill.status-available.act { background: var(--green-dim); color: var(--green); }
+.fpill.status-occupied.act  { background: var(--red-dim);   color: var(--red); }

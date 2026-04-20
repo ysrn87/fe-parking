@@ -1,0 +1,63 @@
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surf-2);
+  border: 1px solid var(--border-md);
+  border-radius: 100px;
+  padding: 5px 10px 5px 5px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.theme-toggle:hover {
+  border-color: var(--amber);
+  color: var(--text-1);
+}
+
+.tt-track {
+  width: 28px;
+  height: 18px;
+  border-radius: 100px;
+  background: var(--surf-3);
+  border: 1px solid var(--border-md);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: background 0.25s;
+  flex-shrink: 0;
+  position: relative;
+}
+
+[data-theme="light"] .tt-track {
+  background: #e0e9f5;
+}
+
+.tt-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, color 0.2s;
+  background: #4a607a;
+  color: #b0c8e0;
+  transform: translateX(0);
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .tt-thumb {
+  transform: translateX(10px);
+  background: #f59e0b;
+  color: #fff;
+}
+
+.tt-label {
+  transition: color 0.2s;
+}

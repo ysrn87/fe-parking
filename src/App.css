@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ══ DARK THEME ══ */
+:root {
+  --bg:        #080d17;
+  --surf-1:    #0e1623;
+  --surf-2:    #162031;
+  --surf-3:    #1d2b3f;
+  --border:    rgba(255,255,255,0.07);
+  --border-md: rgba(255,255,255,0.13);
+  --text-1:    #eef2f7;
+  --text-2:    #7d9ab8;
+  --text-3:    #3f5570;
+  --amber:     #f59e0b;
+  --amber-dim: rgba(245,158,11,0.12);
+  --green:     #10b981;
+  --green-dim: rgba(16,185,129,0.12);
+  --red:       #f43f5e;
+  --red-dim:   rgba(244,63,94,0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --sidebar-w: 320px;
+  --header-h:  56px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* ══ LIGHT THEME ══ */
+[data-theme="light"] {
+  --bg:        #f0f4f9;
+  --surf-1:    #ffffff;
+  --surf-2:    #f4f7fb;
+  --surf-3:    #e4eaf3;
+  --border:    rgba(0,0,0,0.07);
+  --border-md: rgba(0,0,0,0.12);
+  --text-1:    #111827;
+  --text-2:    #4b6280;
+  --text-3:    #94a3b8;
+  --amber:     #d97706;
+  --amber-dim: rgba(217,119,6,0.10);
+  --green:     #059669;
+  --green-dim: rgba(5,150,105,0.10);
+  --red:       #e11d48;
+  --red-dim:   rgba(225,29,72,0.10);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+/* ══ GLOBAL ══ */
+html, body, #root { height: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  transition: background 0.25s, color 0.25s;
+}
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surf-3); border-radius: 4px; }
+
+/* Theme transition on surfaces */
+.app-root, .app-header, .app-body, .side-pane,
+.sb-section, .bitem, .dp-cell, .confirm-list,
+.modal-card, .mc-field input, .sb-input,
+.filter-grp, .veh-btn, .dur-btn, .mc-btn-sec,
+.detail-panel, .sidebar, .dp-back,
+.parking-map-container, .map-legend {
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+/* ══ APP SHELL ══ */
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Full-width Header ─── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: var(--header-h);
+  background: var(--surf-1);
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  gap: 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--amber);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.brand-sub {
+  font-size: 10px;
+  color: var(--text-3);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Live indicator in header center */
+.header-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-dim);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 100px;
+  padding: 4px 12px;
+}
+.live-dot-hdr {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: livePulseHdr 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes livePulseHdr {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.live-text-hdr {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Theme toggle on the right */
+.header-toggle { flex-shrink: 0; }
+
+/* ─── Body: full height row ─── */
+.app-body {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map-pane {
+  flex: 1; display: flex; flex-direction: column;
+  min-width: 0; padding: 16px; overflow: hidden;
+}
+
+.map-pane > .parking-map-container {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ─── Side pane: scrollable content only ─── */
+.side-pane {
+  width: var(--sidebar-w); flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow: hidden; background: var(--surf-1);
+}
+
+/* ─── Scrollable sidebar content area ─── */
+.side-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ══ RESPONSIVE ══ */
+
+/* ── Tablet 681px–900px ── */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 280px; }
+  .brand-sub { display: none; }
+  .header-live { display: none; }
+}
+
+/* ── Mobile ≤680px ── */
+@media (max-width: 680px) {
+  body, #root { overflow: auto; height: auto; }
+  .app-root { height: auto; min-height: 100dvh; overflow: visible; flex-direction: column; }
+
+  .app-header { padding: 0 14px; }
+
+  /* Compact toggle on mobile */
+  .theme-toggle .tt-label { display: none; }
+  .theme-toggle { padding: 5px; gap: 0; }
+
+  .header-live { display: none; }
+
+  .app-body { flex-direction: column; overflow: visible; height: auto; flex: none; }
+
+  .map-pane {
+    padding: 8px 14px 12px;
+    overflow: visible; height: auto; flex: none;
+  }
+  .map-pane > .parking-map-container {
+    flex: none !important;
+    height: 420px !important;
+    overflow: auto !important;
+    border-radius: var(--radius-md);
+  }
+
+  .side-pane {
+    width: 100%; border-left: none;
+    border-top: 1px solid var(--border);
+    overflow: visible; height: auto;
+  }
+  .side-content {
+    flex: none;
+    overflow: visible;
+    min-height: 0;
+  }
+}
